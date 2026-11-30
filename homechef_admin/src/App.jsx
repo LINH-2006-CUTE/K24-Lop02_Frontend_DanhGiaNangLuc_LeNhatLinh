@@ -15,11 +15,11 @@ export default function App() {
 
       <main className="app-main">
         <Routes>
-          <Route path="/" element={<ProductListPage />} />
-          <Route path="/products" element={<Navigate to="/" replace />} />
+          <Route path="/" element={<Navigate to="/products" replace />} />
+          <Route path="/products" element={<ProductListPage />} />
           <Route path="/products/new" element={<ProductFormPage />} />
           <Route path="/products/:id/edit" element={<ProductFormPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/products" replace />} />
         </Routes>
       </main>
     </div>

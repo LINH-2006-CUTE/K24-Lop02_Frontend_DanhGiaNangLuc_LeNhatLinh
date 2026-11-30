@@ -6,12 +6,7 @@
 
 body {
   margin: 0;
-  font-family:
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    Roboto,
-    sans-serif;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
   background-color: #f8fafc;
   -webkit-font-smoothing: antialiased;
@@ -23,11 +18,13 @@ body {
   flex-direction: column;
 }
 
-/* header */
+/* Header */
 .app-header {
   background-color: #b91c1c;
   color: #ffffff;
+
 }
+
 
 .app-header-inner {
   width: 100%;
@@ -42,6 +39,7 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Main container */
 .app-main {
   width: 100%;
   max-width: 1120px;
@@ -65,6 +63,47 @@ body {
   color: #1f2937;
 }
 
+/* Filter Bar & Pagination */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.page-current {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+  min-width: 56px;
+  text-align: center;
+}
+
 /* Buttons */
 .btn-primary,
 .btn-secondary,
@@ -80,10 +119,7 @@ body {
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
-  transition:
-    background-color 0.15s ease,
-    border-color 0.15s ease,
-    opacity 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .btn-primary {
@@ -128,6 +164,7 @@ body {
   cursor: not-allowed;
 }
 
+/* Table (Desktop) */
 .table-container {
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
@@ -180,7 +217,7 @@ body {
   font-weight: 600;
 }
 
-/* Status*/
+/* Status Badge */
 .status-badge {
   display: inline-block;
   padding: 3px 10px;
@@ -199,7 +236,8 @@ body {
   background-color: #e5e7eb;
   color: #4b5563;
 }
-/* button */
+
+/* Table Action Buttons */
 .actions-group {
   display: inline-flex;
   align-items: center;
@@ -232,6 +270,7 @@ body {
   border-color: #f87171;
 }
 
+/* Alerts & State Boxes */
 .alert {
   display: flex;
   align-items: center;
@@ -297,7 +336,7 @@ body {
   gap: 10px;
 }
 
-/* form */
+/* Form */
 .form-section {
   max-width: 680px;
   margin: 0 auto;
@@ -342,6 +381,8 @@ body {
   background-color: #ffffff;
   border: 1px solid #d1d5db;
   border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .form-input:focus {
@@ -368,6 +409,7 @@ body {
   border-top: 1px solid #e5e7eb;
 }
 
+/* Modal */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -406,4 +448,95 @@ body {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
+}
+
+/* Mobile Responsive (< 768px) */
+@media (max-width: 768px) {
+  .app-header-inner {
+    padding: 12px 16px;
+  }
+
+  .app-main {
+    padding: 20px 14px 32px;
+  }
+
+  .page-title {
+    font-size: 1.375rem;
+  }
+
+  .table-container {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .product-table tbody tr {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  .product-table tbody tr:last-child {
+    margin-bottom: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .product-table tbody tr:hover {
+    background-color: #ffffff;
+  }
+
+  .product-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .product-table tbody td::before {
+    content: attr(data-label);
+    color: #6b7280;
+    font-size: 0.875rem;
+    font-weight: 400;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .product-table tbody td.cell-name {
+    font-weight: 700;
+    color: #111827;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .product-form {
+    padding: 18px 16px;
+  }
+
+  .filter-bar {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
 }

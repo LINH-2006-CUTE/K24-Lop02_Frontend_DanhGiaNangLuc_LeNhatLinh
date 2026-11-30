@@ -4,7 +4,7 @@ import api from '../api/axiosClient.js';
 import { categoryNames } from '../data/sample.js';
 
 const FALLBACK_CATEGORIES = Object.entries(categoryNames).map(([id, name]) => ({ id, name }));
-const SKU_REGEX = /^[A-Z]{3}\d{3}$/;
+const SKU_REGEX = /^[A-Z]{3}\d{5}$/;
 const KNOWN_FIELDS = new Set(['name', 'sku', 'category', 'price', 'stock', 'status']);
 
 const INITIAL_VALUES = {
@@ -51,7 +51,7 @@ function validateProduct(values) {
   }
   
   if (!SKU_REGEX.test(trimmedSku)) {
-    errors.sku= 'Vui lòng nhập đúng dạng SKU AAA123';
+    errors.sku = 'SKU phải đúng dạng ABC12345 (3 chữ in hoa và 5 chữ số)';
   }
 
   return errors;
@@ -88,7 +88,7 @@ export default function ProductFormPage() {
         });
       } catch (err) {
         if (err.code === 'ERR_CANCELED' || err.name === 'CanceledError') return;
-        setLoadError(err.response?.data?.message || 'Không tải đc thông tin sản phẩm');
+        setLoadError(err.response?.data?.message || 'Không tải được thông tin sản phẩm');
       } finally {
         if (!signal?.aborted) {
           setLoadingProduct(false);
@@ -135,6 +135,7 @@ export default function ProductFormPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (submitting) return;
     const errors = validateProduct(values);
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
@@ -160,11 +161,11 @@ export default function ProductFormPage() {
       } else {
         await api.post('/products', payload);
       }
-      navigate('/', {
+      navigate('/products', {
         state: {
           successMessage: isEdit
-            ? 'Cập nhật sản phẩm thành công'
-            : 'Thêm sản phẩm thành công',
+            ? 'Đã cập nhật sản phẩm'
+            : 'Đã thêm sản phẩm',
         },
       });
     } catch (err) {
@@ -185,33 +186,34 @@ export default function ProductFormPage() {
         <h1 className="page-title">
           {isEdit ? 'Chỉnh sửa sản phẩm' : 'Thêm sản phẩm'}
         </h1>
-        <Link to="/" className="btn-secondary">
+        <Link to="/products" className="btn-secondary">
           Quay lại
         </Link>
       </div>
 
       {loadingProduct ? (
-        <div className="state-box" role="status">
+        <div className="state-box" role="status" data-testid="loading">
           <p className="state-text">Đang tải thông tin sản phẩm...</p>
         </div>
       ) : loadError ? (
-        <div className="state-box state-box-error" role="alert">
+        <div className="state-box state-box-error" role="alert" data-testid="error-message">
           <p className="state-error-text">{loadError}</p>
           <div className="state-actions">
             <button
               type="button"
               className="btn-secondary"
+              data-testid="retry-button"
               onClick={() => fetchProduct()}
             >
               Thử lại
             </button>
-            <Link to="/" className="btn-primary">
+            <Link to="/products" className="btn-primary">
               Về danh sách
             </Link>
           </div>
         </div>
       ) : (
-        <form className="product-form" onSubmit={handleSubmit} noValidate>
+        <form className="product-form" data-testid="product-form" onSubmit={handleSubmit} noValidate>
           {submitError && (
             <div className="alert alert-error" role="alert">
               <span>{submitError}</span>
@@ -233,7 +235,7 @@ export default function ProductFormPage() {
               disabled={submitting}
             />
             {fieldErrors.name && (
-              <p className="field-error" role="alert">
+              <p className="field-error" role="alert" data-testid="field-error-name">
                 {fieldErrors.name}
               </p>
             )}
@@ -255,7 +257,7 @@ export default function ProductFormPage() {
                 disabled={submitting}
               />
               {fieldErrors.sku && (
-                <p className="field-error" role="alert">
+                <p className="field-error" role="alert" data-testid="field-error-sku">
                   {fieldErrors.sku}
                 </p>
               )}
@@ -281,7 +283,7 @@ export default function ProductFormPage() {
                 ))}
               </select>
               {fieldErrors.category && (
-                <p className="field-error" role="alert">
+                <p className="field-error" role="alert" data-testid="field-error-category">
                   {fieldErrors.category}
                 </p>
               )}
@@ -306,7 +308,7 @@ export default function ProductFormPage() {
                 disabled={submitting}
               />
               {fieldErrors.price && (
-                <p className="field-error" role="alert">
+                <p className="field-error" role="alert" data-testid="field-error-price">
                   {fieldErrors.price}
                 </p>
               )}
@@ -329,7 +331,7 @@ export default function ProductFormPage() {
                 disabled={submitting}
               />
               {fieldErrors.stock && (
-                <p className="field-error" role="alert">
+                <p className="field-error" role="alert" data-testid="field-error-stock">
                   {fieldErrors.stock}
                 </p>
               )}
@@ -352,17 +354,22 @@ export default function ProductFormPage() {
               <option value="inactive">Tạm ngưng bán</option>
             </select>
             {fieldErrors.status && (
-              <p className="field-error" role="alert">
+              <p className="field-error" role="alert" data-testid="field-error-status">
                 {fieldErrors.status}
               </p>
             )}
           </div>
 
           <div className="form-actions">
-            <Link to="/" className="btn-secondary">
+            <Link to="/products" className="btn-secondary">
               Huỷ
             </Link>
-            <button type="submit" className="btn-primary" disabled={submitting}>
+            <button
+              type="submit"
+              className="btn-primary"
+              data-testid="submit-button"
+              disabled={submitting}
+            >
               {submitting
                 ? 'Đang lưu...'
                 : isEdit

@@ -11,8 +11,14 @@ export default function ConfirmModal({
   if (!open) return null;
 
   return (
-    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
-      <div className="modal-card">
+    <div className="modal-backdrop">
+      <div
+        className="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="confirm-modal-title"
+        data-testid="confirm-dialog"
+      >
         <h2 id="confirm-modal-title" className="modal-title">
           {title}
         </h2>
@@ -21,6 +27,7 @@ export default function ConfirmModal({
           <button
             type="button"
             className="btn-secondary"
+            data-testid="confirm-no"
             disabled={loading}
             onClick={onCancel}
           >
@@ -29,9 +36,11 @@ export default function ConfirmModal({
           <button
             type="button"
             className="btn-danger"
+            data-testid="confirm-yes"
             disabled={loading}
             onClick={onConfirm}
           >
+            {loading ? 'Đang xoá...' : confirmLabel}
           </button>
         </div>
       </div>
